@@ -920,6 +920,12 @@ html.lb-lock,html.lb-lock body{overflow:hidden}
 /* 28.11 patch39 lackwand: Telefon – Regal seitlich wischbar, Fuss nicht unter der Buchen-Leiste */
 @media (max-width:900px){.regal-in{touch-action:pan-x pan-y!important}}
 @media (max-width:700px){footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}}
+
+/* 28.11 icon v4 hero-bg: Hintergrund leicht weich + etwas dunkler (Julia: nichts Mutiges gross; auf Dunkel sieht man die Weichheit nicht) */
+.bgwall{overflow:hidden}
+.bgwall img{filter:blur(2px) brightness(.9) saturate(1.05)!important;transform:scale(1.03)!important;opacity:.66!important}
+.bgwall:after{background:linear-gradient(90deg,rgba(15,28,22,.92) 0,rgba(15,28,22,.66) 44%,rgba(15,28,22,.30) 100%)!important}
+@media (max-width:900px){.bgwall:after{background:linear-gradient(180deg,rgba(15,28,22,.50),rgba(15,28,22,.92) 52%)!important}}
 </style>
 </head>
 <body>
