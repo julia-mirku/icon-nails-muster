@@ -1091,7 +1091,7 @@ html.tex-on[data-ft="05"] .grain:before{opacity:.5}
 .ftsw button{all:unset;cursor:pointer;padding:8px 12px;border-radius:99px;color:#F8F5EF;white-space:nowrap;transition:background .2s,color .2s}
 .ftsw button:hover{background:rgba(255,255,255,.14)}
 .ftsw button[aria-pressed="true"]{background:#F8F5EF;color:#17291F}
-@media (max-width:700px){.ftsw{left:10px;bottom:calc(76px + env(safe-area-inset-bottom));font-size:12px}.ftsw button{padding:7px 10px}}
+@media (max-width:700px){.ftsw{left:10px;bottom:calc(var(--ftb,8px) + env(safe-area-inset-bottom));font-size:12px;transition:bottom .3s}.ftsw button{padding:7px 10px}}
 </style>
 
 </head>
@@ -4603,6 +4603,10 @@ H.dataset.bg='2';
 function y(){G.forEach(function(g){var t=g.getBoundingClientRect().top+scrollY;g.style.setProperty('--f1y',(-Math.round(t)%640)+'px')})}
 function set(v){H.setAttribute('data-ft',v);document.querySelectorAll('#ftsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.ft===v?'true':'false')});if(v!=='0')y()}
 document.querySelectorAll('#ftsw button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.ft)})});
-addEventListener('load',y);addEventListener('resize',y);set('0')})();</script>
+addEventListener('load',y);addEventListener('resize',y);set('0');
+var W=document.getElementById('ftsw'),BB=document.getElementById('bookbar'),q=0;
+function bb(){q=0;if(!BB||innerWidth>700){W.style.removeProperty('--ftb');return}var r=BB.getBoundingClientRect(),v=r.height&&r.top<innerHeight-4;W.style.setProperty('--ftb',v?(innerHeight-r.top+8)+'px':'8px')}
+function tick(){if(!q){q=1;requestAnimationFrame(bb)}}
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);if(BB)BB.addEventListener('transitionend',tick);tick()})();</script>
 </body>
 </html>
